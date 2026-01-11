@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-section">
+    <h1><i class="fas fa-calendar-alt"></i> Трекер полезных привычек</h1>
+    <p class="subtitle">Отмечайте выполнение привычек каждый день и следите за своим прогрессом</p>
+</div>
+
+<div class="habits-grid">
+    {% for habit_id, calendar in calendars.items() %}
+    <div class="habit-card" style="background-color: {{ colors.pale_celadon }};">
+        <div class="habit-header">
+            <h3 style="color: {{ colors.forest_shadow }};">
+                {% if habit_id == 'training' %}
+                    <i class="fas fa-dumbbell"></i>
+                {% elif habit_id == 'reading' %}
+                    <i class="fas fa-book"></i>
+                {% elif habit_id == 'bible' %}
+                    <i class="fas fa-church"></i>
+                {% elif habit_id == 'gluten_free' %}
+                    <i class="fas fa-bread-slice"></i>
+                {% elif habit_id == 'no_shorts' %}
+                    <i class="fas fa-video-slash"></i>
+                {% endif %}
+                {{ calendar.name }}
+            </h3>
+            <span class="month-name">{{ calendar.month_name }}</span>
+        </div>
+        
+        <div class="calendar-container">
+            <div class="calendar-grid">
+                {% for day in range(1, calendar.days_in_month + 1) %}
+                <div class="calendar-day 
+                    {% if day in calendar.marked_days %}marked{% endif %}
+                    {% if day == current_date.day %}today{% endif %}"
+                    data-day="{{ day }}"
+                    data-habit="{{ habit_id }}">
+                    {{ day }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="progress-section">
+            <div class="progress-circle-container">
+                <div class="progress-circle" data-progress="{{ calendar.progress }}">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg"
+                            d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            fill="none"
+                            stroke="{{ colors.misty_moss }}"
+                            stroke-width="2"/>
+                        <path class="circle"
+                            stroke-dasharray="{{ calendar.progress }}, 100"
+                            d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            fill="none"
+                            stroke="{{ colors.olive_grove }}"
+                            stroke-width="2"
+                            stroke-linecap="round"/>
+                    </svg>
+                    <div class="progress-text">{{ calendar.progress|round|int }}%</div>
+                </div>
+            </div>
+            
+            <div class="progress-info">
+                <p><i class="fas fa-calendar-check"></i> Отмечено дней: <strong>{{ calendar.marked_days|length }}/{{ calendar.days_in_month }}</strong></p>
+                <p><i class="fas fa-chart-line"></i> Прогресс месяца</p>
+                {% if current_date.day not in calendar.marked_days %}
+                <button class="mark-today-btn" data-habit="{{ habit_id }}" 
+                        style="background-color: {{ colors.wasabi_green }};">
+                    <i class="fas fa-check-circle"></i> Отметить сегодня
+                </button>
+                {% else %}
+                <button class="marked-today-btn" disabled
+                        style="background-color: {{ colors.moss_green }};">
+                    <i class="fas fa-check-double"></i> Сегодня отмечено
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="info-box" style="background-color: {{ colors.green_tea_leaf }}; border-left: 4px solid {{ colors.olive_grove }};">
+    <h3><i class="fas fa-lightbulb"></i> Как пользоваться трекером</h3>
+    <ul>
+        <li>Нажимайте на кружок текущего дня, чтобы отметить выполнение привычки</li>
+        <li>Закрашенный круг показывает ваш прогресс за месяц</li>
+        <li>Каждый месяц прогресс обнуляется</li>
+        <li>Используйте кнопку "Архив", чтобы посмотреть статистику за прошлые месяцы</li>
+    </ul>
+</div>
+{% endblock %}

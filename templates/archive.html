@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header-section">
+    <h1><i class="fas fa-archive"></i> Архив прогресса</h1>
+    <p class="subtitle">Просматривайте вашу статистику по привычкам за все месяцы</p>
+</div>
+
+<div class="habit-selector">
+    <h3>Выберите привычку для просмотра:</h3>
+    <div class="habit-buttons">
+        {% for habit_id, habit_name in habits.items() %}
+        <button class="habit-select-btn" data-habit="{{ habit_id }}"
+                style="background-color: {{ colors.dried_sage }};">
+            {% if habit_id == 'training' %}
+                <i class="fas fa-dumbbell"></i>
+            {% elif habit_id == 'reading' %}
+                <i class="fas fa-book"></i>
+            {% elif habit_id == 'bible' %}
+                <i class="fas fa-church"></i>
+            {% elif habit_id == 'gluten_free' %}
+                <i class="fas fa-bread-slice"></i>
+            {% elif habit_id == 'no_shorts' %}
+                <i class="fas fa-video-slash"></i>
+            {% endif %}
+            {{ habit_name }}
+        </button>
+        {% endfor %}
+    </div>
+</div>
+
+<div id="archive-content">
+    <!-- Здесь будет загружаться архив выбранной привычки -->
+    <div class="empty-archive">
+        <i class="fas fa-chart-bar fa-3x" style="color: {{ colors.olive_haze }};"></i>
+        <h3>Выберите привычку для просмотра архива</h3>
+        <p>Нажмите на одну из кнопок выше, чтобы увидеть статистику</p>
+    </div>
+</div>
+
+<div class="back-link">
+    <a href="{{ url_for('index') }}" class="back-btn"
+       style="background-color: {{ colors.sage_brush }};">
+        <i class="fas fa-arrow-left"></i> Вернуться на главную
+    </a>
+</div>
+{% endblock %}
